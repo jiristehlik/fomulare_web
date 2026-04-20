@@ -3,339 +3,501 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>dejsiprostor.cz — Poptávkové formuláře v3</title>
+<title>dejsiprostor.cz — Poptávkové formuláře</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Inter',sans-serif;color:#111;background:#fff;padding:32px;max-width:780px;margin:0 auto}
-:root{--gold:#f9af09;--gold-bg:#FEF7E0;--fill:#F4F4F4;--fill-focus:#EDEEF0;--radius:8px;--muted:#888}
+body{font-family:'Inter',sans-serif;background:#f9af09;min-height:100vh;padding:32px 16px;display:flex;align-items:flex-start;justify-content:center}
+.outer{width:100%;max-width:560px}
 
-.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:0 0 24px}
-.tab{padding:7px 16px;border-radius:20px;border:1px solid #DDD;background:#fff;font-size:13px;cursor:pointer;color:var(--muted);transition:all .15s;white-space:nowrap;font-family:'Inter',sans-serif}
-.tab:hover{border-color:var(--gold);color:var(--gold)}
-.tab.active{background:var(--gold);color:#fff;border-color:var(--gold);font-weight:700}
+.cat-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.cat-tab{padding:6px 14px;border-radius:20px;border:1.5px solid rgba(0,0,0,0.2);background:rgba(255,255,255,0.25);font-size:12px;font-weight:600;cursor:pointer;color:#111;transition:all .15s;white-space:nowrap}
+.cat-tab:hover{background:rgba(255,255,255,0.5)}
+.cat-tab.active{background:#111;color:#f9af09;border-color:#111}
+
+.card{background:#fff;border-radius:12px;padding:28px 28px 24px;width:100%}
+
+.card-header{margin-bottom:20px}
+.card-header h1{font-size:22px;font-weight:700;color:#111;margin-bottom:4px}
+.card-header p{font-size:13px;color:#555}
+
+.steps{display:flex;gap:0;margin-bottom:24px;border-bottom:1.5px solid #eee;padding-bottom:16px}
+.step{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#bbb;padding-right:24px;cursor:default}
+.step.active{color:#111}
+.step.done{color:#888}
+.step-num{width:22px;height:22px;border-radius:50%;background:#eee;color:#999;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step.active .step-num{background:#f9af09;color:#111}
+.step.done .step-num{background:#111;color:#fff}
+.step-line{flex:1;height:1.5px;background:#eee;margin:0 8px}
+
+.fl{position:relative;margin-bottom:12px}
+.fl input,.fl textarea,.fl select{
+  width:100%;border:1.5px solid #111;border-radius:0;
+  font-size:14px;padding:20px 12px 7px;color:#111;
+  font-family:'Inter',sans-serif;outline:none;background:#fff;
+  transition:border-color .15s
+}
+.fl input:focus,.fl textarea:focus,.fl select:focus{border-color:#f9af09}
+.fl textarea{min-height:100px;resize:vertical;padding-top:22px}
+.fl select{appearance:none;padding-right:32px;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center}
+.fl-label{position:absolute;top:8px;left:13px;font-size:10px;font-weight:600;color:#888;letter-spacing:.04em;text-transform:uppercase;pointer-events:none}
+.fl-label .req{color:#f9af09}
+
+.hint{font-size:11px;color:#aaa;margin-top:3px;padding-left:2px}
+
+.pill-group{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.pill{display:flex;align-items:center;gap:6px;padding:7px 13px;border:1.5px solid #111;border-radius:0;cursor:pointer;font-size:13px;color:#555;transition:all .15s;user-select:none}
+.pill:hover{border-color:#f9af09}
+.pill input{width:13px;height:13px;accent-color:#f9af09;flex-shrink:0}
+.pill.checked{border-color:#f9af09;background:#FEF7E0;color:#7A5200;font-weight:600}
+
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.counter-wrap{display:flex;align-items:center;border:1.5px solid #111;border-radius:0;overflow:hidden}
+.counter-inp{flex:1;border:none;font-size:15px;padding:14px 12px;font-family:'Inter',sans-serif;color:#111;outline:none;text-align:left}
+.counter-btn{width:40px;height:52px;background:#f9af09;border:none;cursor:pointer;font-size:18px;font-weight:700;color:#111;display:flex;align-items:center;justify-content:center;transition:opacity .15s;flex-shrink:0}
+.counter-btn:hover{opacity:.8}
+.counter-label{position:absolute;top:8px;left:13px;font-size:10px;font-weight:600;color:#888;letter-spacing:.04em;text-transform:uppercase}
+
+.budget-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.b-opt{padding:8px 14px;border:1.5px solid #111;border-radius:0;font-size:12px;font-weight:600;color:#555;cursor:pointer;transition:all .15s;user-select:none}
+.b-opt:hover{border-color:#f9af09}
+.b-opt.on{background:#f9af09;border-color:#f9af09;color:#111}
+.b-label{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#888;margin-bottom:6px}
+
+.yn-row{display:flex;gap:8px;margin-bottom:12px}
+.yn-opt{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:11px;border:1.5px solid #111;border-radius:0;font-size:13px;font-weight:600;color:#555;cursor:pointer;transition:all .15s;user-select:none}
+.yn-opt:hover{border-color:#f9af09}
+.yn-opt input{accent-color:#f9af09;width:14px;height:14px}
+.yn-opt.on{border-color:#f9af09;background:#FEF7E0;color:#7A5200}
+
+.cond{display:none;padding:12px;background:#f9f9f9;border-radius:6px;border-left:3px solid #f9af09;margin-bottom:12px}
+.cond.show{display:block}
+.info-cond{display:none;padding:10px 14px;background:#FEF7E0;border-radius:0;font-size:12px;color:#7A5200;line-height:1.6;margin-bottom:12px}
+.info-cond.show{display:block}
+
+.divider{border:none;border-top:1px solid #f0f0f0;margin:16px 0}
+
+.gdpr{display:flex;align-items:flex-start;gap:9px;margin-bottom:16px}
+.gdpr input{margin-top:2px;width:15px;height:15px;accent-color:#f9af09;flex-shrink:0;cursor:pointer}
+.gdpr span{font-size:11px;color:#888;line-height:1.6}
+.gdpr a{color:#f9af09;text-decoration:none}
+
+.btn-row{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.btn-back{background:none;border:none;font-size:13px;color:#888;cursor:pointer;font-family:'Inter',sans-serif;display:flex;align-items:center;gap:5px}
+.btn-back:hover{color:#111}
+.btn-next,.btn-submit{background:#f9af09;color:#111;border:none;border-radius:0;padding:12px 24px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:opacity .15s}
+.btn-next:hover,.btn-submit:hover{opacity:.85}
+.btn-submit:disabled{opacity:.45;cursor:not-allowed}
 
 .form-wrap{display:none}
 .form-wrap.active{display:block}
+.step-panel{display:none}
+.step-panel.active{display:block}
 
-.trust-bar{display:flex;align-items:center;gap:10px;background:var(--gold-bg);border-radius:var(--radius);padding:12px 16px;margin-bottom:28px;font-size:13px;color:#7A5200}
-.trust-bar svg{flex-shrink:0}
-
-.field{margin-bottom:20px}
-.field label{display:block;font-size:13px;font-weight:600;color:#111;margin-bottom:6px}
-.field label .req{color:var(--gold);margin-left:2px}
-.hint{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}
-
-input[type=text],input[type=email],input[type=tel],input[type=number],input[type=url],input[type=date],textarea{
-  display:block;width:100%;border:none;border-radius:var(--radius);
-  background:var(--fill);font-size:14px;padding:11px 14px;
-  color:#111;font-family:'Inter',sans-serif;outline:none;transition:background .15s,box-shadow .15s
-}
-input:focus,textarea:focus,select:focus{background:var(--fill-focus);box-shadow:0 0 0 2px var(--gold);outline:none}
-textarea{min-height:100px;resize:vertical}
-
-select{
-  display:block;width:100%;border:none;border-radius:var(--radius);
-  background:var(--fill);font-size:14px;padding:11px 14px;
-  color:#111;font-family:'Inter',sans-serif;outline:none;
-  appearance:none;cursor:pointer;transition:background .15s,box-shadow .15s;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:right 14px center
-}
-
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 12px}
-.input-unit{display:flex;align-items:center;gap:8px}
-.input-unit input{flex:1}
-.input-unit span{font-size:13px;color:var(--muted);white-space:nowrap}
-
-
-.pill-group{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
-.pill{display:flex;align-items:center;gap:7px;padding:8px 14px;
-  background:var(--fill);border-radius:20px;cursor:pointer;
-  font-size:13px;color:#555;transition:all .15s;user-select:none;border:none}
-.pill:hover{background:var(--gold-bg);color:#7A5200}
-.pill input{width:13px;height:13px;accent-color:var(--gold);flex-shrink:0}
-.pill.checked{background:var(--gold-bg);color:#7A5200;font-weight:600}
-
-.budget-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px}
-.budget-opt{display:flex;align-items:center;gap:10px;padding:11px 14px;
-  background:var(--fill);border-radius:var(--radius);cursor:pointer;
-  font-size:13px;color:#555;transition:all .15s;border:none}
-.budget-opt:hover{background:var(--gold-bg);color:#7A5200}
-.budget-opt input{accent-color:var(--gold);width:15px;height:15px;flex-shrink:0}
-.budget-opt.checked{background:var(--gold-bg);color:#7A5200;font-weight:600}
-
-.yesno{display:flex;gap:8px;margin-top:2px}
-.yesno label{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
-  padding:11px;background:var(--fill);border-radius:var(--radius);
-  cursor:pointer;font-size:14px;font-weight:500;color:#555;transition:all .15s;border:none}
-.yesno label:hover{background:var(--gold-bg);color:#7A5200}
-.yesno label input{accent-color:var(--gold);width:15px;height:15px}
-.yesno label.checked{background:var(--gold-bg);color:#7A5200;font-weight:600}
-
-.cond{display:none;margin-top:12px;padding:16px;background:#F9F9F9;border-radius:var(--radius);border-left:3px solid var(--gold)}
-.cond.show{display:block}
-.info-cond{display:none;margin-top:12px;padding:12px 16px;background:var(--gold-bg);border-radius:var(--radius);font-size:13px;color:#7A5200;line-height:1.6}
-.info-cond.show{display:block}
-
-.textarea-wrap{position:relative}
-.char-count{position:absolute;bottom:8px;right:10px;font-size:11px;color:var(--muted)}
-
-.divider{border:none;border-top:1px solid #F0F0F0;margin:24px 0}
-
-.gdpr{display:flex;align-items:flex-start;gap:10px;margin-bottom:20px;padding:14px;background:var(--fill);border-radius:var(--radius)}
-.gdpr input{margin-top:2px;width:15px;height:15px;accent-color:var(--gold);flex-shrink:0;cursor:pointer}
-.gdpr span{font-size:12px;color:#666;line-height:1.6}
-.gdpr a{color:var(--gold);text-decoration:none}
-.submit-btn{display:block;width:100%;padding:15px;background:var(--gold);color:#fff;border:none;border-radius:30px;font-size:15px;font-weight:700;cursor:pointer;transition:opacity .15s;font-family:'Inter',sans-serif}
-.submit-btn:hover{opacity:.88}
-.submit-btn:disabled{opacity:.45;cursor:not-allowed}
-.back-link{display:block;text-align:center;margin-top:14px;font-size:13px;color:var(--muted);cursor:pointer;text-decoration:none}
-.back-link:hover{color:var(--gold)}
-
-.success{display:none;text-align:center;padding:40px 20px}
+.success{display:none;text-align:center;padding:40px 10px}
 .success.show{display:block}
-.success-icon{width:64px;height:64px;background:var(--gold-bg);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
-.success h2{font-size:20px;margin-bottom:10px;color:#111}
-.success p{font-size:14px;color:var(--muted);line-height:1.7;max-width:360px;margin:0 auto}
-
-@media(max-width:560px){
-  .grid2,.grid3,.budget-opts{grid-template-columns:1fr}
-  .yesno{flex-direction:column}
-  .month-year{flex-direction:column}
-}
+.success-icon{width:56px;height:56px;background:#FEF7E0;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.success h2{font-size:20px;font-weight:700;margin-bottom:8px}
+.success p{font-size:13px;color:#777;line-height:1.7}
 </style>
 </head>
 <body>
+<div class="outer">
 
-<div class="tabs">
-  <div class="tab active" onclick="sw('eventy',this)">Eventy</div>
-  <div class="tab" onclick="sw('gastro',this)">Gastro</div>
-  <div class="tab" onclick="sw('obchody',this)">Obchody</div>
-  <div class="tab" onclick="sw('obchodaky',this)">Obchoďáky</div>
-  <div class="tab" onclick="sw('kancelare',this)">Kanceláře</div>
+<div class="cat-tabs">
+  <div class="cat-tab active" onclick="sw('eventy',this)">Eventy</div>
+  <div class="cat-tab" onclick="sw('gastro',this)">Gastro</div>
+  <div class="cat-tab" onclick="sw('obchody',this)">Obchody</div>
+  <div class="cat-tab" onclick="sw('obchodaky',this)">Obchoďáky</div>
+  <div class="cat-tab" onclick="sw('kancelare',this)">Kanceláře</div>
 </div>
 
-<!-- ══ EVENTY ══ -->
+<!-- ══════════ EVENTY ══════════ -->
 <div id="f-eventy" class="form-wrap active">
-  <div class="trust-bar"><svg width="15" height="15" fill="none" viewBox="0 0 16 16"><path d="M8 1l1.8 3.6L14 5.3l-3 2.9.7 4.1L8 10.3l-3.7 2 .7-4.1-3-2.9 4.2-.7L8 1z" fill="#f9af09"/></svg>Poptávka je nezávazná. Majitel prostoru se vám ozve do 48 hodin.</div>
+  <div class="card">
+    <div class="card-header">
+      <h1>Nezávazná poptávka</h1>
+      <p>Stačí vyplnit několik informací níže a prostor se vám do 24 hodin ozve.</p>
+    </div>
+    <div class="steps">
+      <div class="step active" id="ev-s1-ind"><div class="step-num">1</div>Detaily poptávky</div>
+      <div class="step-line"></div>
+      <div class="step" id="ev-s2-ind"><div class="step-num">2</div>Kontaktní údaje</div>
+    </div>
 
-  <div class="field"><label>Název akce <span class="req">*</span></label><input type="text" placeholder="Např. Vánoční večírek 2025"></div>
-  <div class="field"><label>Počet hostů <span class="req">*</span></label><div class="input-unit"><input type="number" placeholder="0" style="max-width:120px"><span>osob</span></div></div>
-  <div class="field"><label>Co se na akci bude dít <span class="req">*</span></label>
-    <div class="textarea-wrap"><textarea id="ev-popis" placeholder="Popište nám průběh akce — např. zahájení a program, catering (bufet, zasedací večeře, drinks only…), hudba nebo DJ, potřeba AV techniky, dekorace, speciální požadavky na prostor nebo cokoli dalšího, co by měl majitel vědět…" oninput="cnt('ev-popis','ev-cnt',400)"></textarea><span class="char-count" id="ev-cnt">0 / 400</span></div>
-  </div>
-  <div class="field"><label>Datum akce <span class="req">*</span></label><input type="date"><div class="hint">Nevíte přesné datum? Vyplňte orientačně — upřesníte v dalším kroku.</div></div>
-  <div class="field"><label>Je datum flexibilní? <span class="req">*</span></label>
-    <div class="yesno">
-      <label><input type="radio" name="ev-flex" onchange="ynCk(this)"> Ano</label>
-      <label class="checked"><input type="radio" name="ev-flex" checked onchange="ynCk(this)"> Ne, pevné</label>
+    <div class="step-panel active" id="ev-s1">
+      <div class="row2">
+        <div class="fl">
+          <div class="fl-label">Název akce <span class="req">*</span></div>
+          <input type="text" placeholder="Např. Vánoční večírek 2025">
+        </div>
+        <div class="fl" style="position:relative">
+          <div class="counter-label">Počet hostů <span style="color:#f9af09">*</span></div>
+          <div class="counter-wrap">
+            <input class="counter-inp" type="number" id="ev-cnt-inp" value="" placeholder="0" style="padding:20px 12px 7px">
+            <button class="counter-btn" onclick="adj('ev-cnt-inp',-1)">−</button>
+            <button class="counter-btn" onclick="adj('ev-cnt-inp',1)">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="row2" style="align-items:flex-start">
+        <div class="fl">
+          <div class="fl-label">Datum akce <span class="req">*</span></div>
+          <input type="date">
+        </div>
+        <div style="padding-top:2px">
+          <div class="b-label">Je datum flexibilní?</div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#555;cursor:pointer;margin-top:4px">
+            <input type="checkbox" id="ev-flex-cb" style="width:16px;height:16px;accent-color:#f9af09;cursor:pointer;flex-shrink:0">
+            Datum je flexibilní
+          </label>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="fl"><div class="fl-label">Začátek <span class="req">*</span></div><input type="text" placeholder="09:00"></div>
+        <div class="fl"><div class="fl-label">Konec <span class="req">*</span></div><input type="text" placeholder="22:00"></div>
+      </div>
+      <div style="margin-bottom:12px">
+        <div class="b-label">Odhadovaný rozpočet za pronájem <span style="color:#f9af09">*</span></div>
+        <div class="budget-row">
+          <div class="b-opt" onclick="togBud(this,'ev-bud')">do 20 tis. Kč</div>
+          <div class="b-opt" onclick="togBud(this,'ev-bud')">do 50 tis. Kč</div>
+          <div class="b-opt" onclick="togBud(this,'ev-bud')">do 100 tis. Kč</div>
+          <div class="b-opt" onclick="togBud(this,'ev-bud')">nad 100 tis. Kč</div>
+        </div>
+      </div>
+      <div class="fl">
+        <div class="fl-label">Co se na akci bude dít <span class="req">*</span></div>
+        <textarea placeholder="Popište nám průběh akce — program, catering, hudba, AV technika, speciální požadavky…"></textarea>
+      </div>
+      <div class="btn-row">
+        <span></span>
+        <button class="btn-next" onclick="goStep('ev',2)">Pokračovat →</button>
+      </div>
+    </div>
+
+    <div class="step-panel" id="ev-s2">
+      <div class="fl"><div class="fl-label">Název společnosti <span class="req">*</span></div><input type="text" placeholder="Amazing firma s.r.o."></div>
+      <div class="fl"><div class="fl-label">Jméno a příjmení <span class="req">*</span></div><input type="text" placeholder="Jiří Stehlík"></div>
+      <div class="fl"><div class="fl-label">E-mail <span class="req">*</span></div><input type="email" placeholder="jiri@firma.cz"></div>
+      <div class="fl"><div class="fl-label">Tel. číslo vč. předvolby <span class="req">*</span></div><input type="tel" placeholder="+420 123 456 789"></div>
+      <div class="gdpr"><input type="checkbox" id="ev-gdpr" onchange="gdprCk('ev-gdpr','ev-sub')"><span>Souhlasím se <a href="#">zpracováním osobních údajů</a> a odesláním poptávky majiteli prostoru prostřednictvím platformy dejsiprostor.cz.</span></div>
+      <div class="btn-row">
+        <button class="btn-back" onclick="goStep('ev',1)">← Zpět</button>
+        <button class="btn-submit" id="ev-sub" disabled onclick="showOk('f-eventy')">Nezávazně poptat</button>
+      </div>
+    </div>
+
+    <div class="success" id="ev-ok">
+      <div class="success-icon"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="14" fill="#f9af09"/><path d="M8 14l4 4 8-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h2>Poptávka odeslána!</h2>
+      <p>Majitel prostoru dostane vaši zprávu a ozve se vám do 48 hodin.<br>Potvrzení jsme zaslali na váš e-mail.</p>
     </div>
   </div>
-  <div class="grid2">
-    <div class="field"><label>Začátek <span class="req">*</span></label><input type="text" placeholder="09:00"></div>
-    <div class="field"><label>Konec <span class="req">*</span></label><input type="text" placeholder="22:00"></div>
-  </div>
-  <div class="field"><label>Odhadovaný rozpočet za pronájem <span class="req">*</span></label>
-    <div class="budget-opts" id="ev-bud">
-      <label class="budget-opt"><input type="radio" name="ev-budget" onchange="budCk(this,'ev-bud')"> do 20 000 Kč</label>
-      <label class="budget-opt"><input type="radio" name="ev-budget" onchange="budCk(this,'ev-bud')"> 20 000 – 50 000 Kč</label>
-      <label class="budget-opt"><input type="radio" name="ev-budget" onchange="budCk(this,'ev-bud')"> 50 000 – 100 000 Kč</label>
-      <label class="budget-opt"><input type="radio" name="ev-budget" onchange="budCk(this,'ev-bud')"> nad 100 000 Kč</label>
-    </div>
-  </div>
-  <hr class="divider">
-  <div class="field"><label>Název společnosti <span class="req">*</span></label><input type="text" placeholder="Název vaší společnosti"></div>
-  <div class="field"><label>Jméno a příjmení <span class="req">*</span></label><input type="text" placeholder="Vaše celé jméno"></div>
-  <div class="grid2">
-    <div class="field"><label>E-mail <span class="req">*</span></label><input type="email" placeholder="vas@email.cz"><div class="hint">Na tento e-mail dostanete potvrzení poptávky.</div></div>
-    <div class="field"><label>Telefon <span class="req">*</span></label><input type="tel" placeholder="+420 000 000 000"></div>
-  </div>
-  <div class="gdpr"><input type="checkbox" id="ev-gdpr" onchange="gdprCk('ev-gdpr','ev-submit')"><span>Souhlasím se <a href="#">zpracováním osobních údajů</a> a odesláním poptávky majiteli prostoru prostřednictvím platformy dejsiprostor.cz.</span></div>
-  <button class="submit-btn" id="ev-submit" disabled onclick="showSuccess('f-eventy')">Nezávazně poptat tento prostor</button>
-  <a class="back-link">← Zpět na detail prostoru</a>
-  <div class="success" id="ev-success"><div class="success-icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="14" fill="#f9af09"/><path d="M8 14l4 4 8-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2>Poptávka odeslána!</h2><p>Majitel prostoru dostane vaši zprávu a ozve se vám do 48 hodin. Potvrzení jsme zaslali na váš e-mail.</p></div>
 </div>
 
-<!-- ══ GASTRO ══ -->
+<!-- ══════════ GASTRO ══════════ -->
 <div id="f-gastro" class="form-wrap">
-  <div class="trust-bar"><svg width="15" height="15" fill="none" viewBox="0 0 16 16"><path d="M8 1l1.8 3.6L14 5.3l-3 2.9.7 4.1L8 10.3l-3.7 2 .7-4.1-3-2.9 4.2-.7L8 1z" fill="#f9af09"/></svg>Poptávka je nezávazná.</div>
-  <div class="field"><label>Hledám prostor pro <span class="req">*</span></label>
-    <div class="pill-group">
-      <label class="pill"><input type="radio" name="g-typ" onchange="pillRad(this)"> Restauraci</label>
-      <label class="pill"><input type="radio" name="g-typ" onchange="pillRad(this)"> Pekárnu / bistro</label>
-      <label class="pill"><input type="radio" name="g-typ" onchange="pillRad(this)"> Kavárnu / vinárnu</label>
+  <div class="card">
+    <div class="card-header">
+      <h1>Nezávazná poptávka</h1>
+      <p>Poptávka je nezávazná. Stačí vyplnit pár informací.</p>
+    </div>
+    <div class="steps">
+      <div class="step active" id="g-s1-ind"><div class="step-num">1</div>Detaily poptávky</div>
+      <div class="step-line"></div>
+      <div class="step" id="g-s2-ind"><div class="step-num">2</div>Kontaktní údaje</div>
+    </div>
+
+    <div class="step-panel active" id="g-s1">
+      <div style="margin-bottom:12px">
+        <div class="b-label">Hledám prostor pro <span style="color:#f9af09">*</span></div>
+        <div class="pill-group">
+          <label class="pill"><input type="radio" name="g-typ" onchange="pillRad(this)"> Restauraci</label>
+          <label class="pill"><input type="radio" name="g-typ" onchange="pillRad(this)"> Pekárnu / bistro</label>
+          <label class="pill"><input type="radio" name="g-typ" onchange="pillRad(this)"> Kavárnu / vinárnu</label>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="fl"><div class="fl-label">Název konceptu <span class="req">*</span></div><input type="text" placeholder="Pracovní nebo finální název provozovny"></div>
+        <div class="fl"><div class="fl-label">Optimální velikost <span class="req">*</span></div><input type="text" placeholder="Např. 80–120 m²"></div>
+      </div>
+      <div style="margin-bottom:12px">
+        <div class="b-label">Máte již jinde provozovnu? <span style="color:#f9af09">*</span></div>
+        <div class="yn-row">
+          <label class="yn-opt"><input type="radio" name="g-prov" onchange="togProv(this,'g-prov')"> Ano</label>
+          <label class="yn-opt"><input type="radio" name="g-prov" onchange="togProv(this,'g-prov')"> Ne, toto bude první</label>
+        </div>
+        <div id="g-prov-ano" class="cond">
+          <div class="fl"><div class="fl-label">Web provozovny</div><input type="url" placeholder="https://"></div>
+          <div class="fl"><div class="fl-label">Sociální sítě</div><input type="url" placeholder="Instagram nebo Facebook"></div>
+        </div>
+        <div id="g-prov-ne" class="info-cond">Pro úspěšně realizovatelný pronájem budete potřebovat <strong>prezentaci konceptu</strong> a <strong>rámcový business plán</strong>. Rádi vám poradíme, co by měl obsahovat.</div>
+      </div>
+      <div class="fl">
+        <div class="fl-label">Záměr konceptu <span class="req">*</span></div>
+        <textarea placeholder="Co chcete provozovat, čím bude váš koncept výjimečný, cílová skupina, preferovaná lokalita a max. měsíční nájem, plánované otevření. Máte-li provozovnu nebo web, uveďte odkaz…"></textarea>
+      </div>
+      <div class="hint" style="margin-top:-6px;margin-bottom:12px">Čím více toho majiteli o sobě řeknete, tím větší máte šanci na úspěch.</div>
+      <div class="btn-row"><span></span><button class="btn-next" onclick="goStep('g',2)">Pokračovat →</button></div>
+    </div>
+
+    <div class="step-panel" id="g-s2">
+      <div class="fl"><div class="fl-label">Název společnosti <span class="req">*</span></div><input type="text" placeholder="Název společnosti nebo IČO"></div>
+      <div class="fl"><div class="fl-label">Jméno a příjmení <span class="req">*</span></div><input type="text" placeholder=""></div>
+      <div class="fl"><div class="fl-label">E-mail <span class="req">*</span></div><input type="email" placeholder="vas@email.cz"></div>
+      <div class="fl"><div class="fl-label">Tel. číslo vč. předvolby <span class="req">*</span></div><input type="tel" placeholder="+420 123 456 789"></div>
+      <div class="gdpr"><input type="checkbox" id="g-gdpr" onchange="gdprCk('g-gdpr','g-sub')"><span>Souhlasím se <a href="#">zpracováním osobních údajů</a> a odesláním poptávky majiteli prostoru prostřednictvím platformy dejsiprostor.cz.</span></div>
+      <div class="btn-row">
+        <button class="btn-back" onclick="goStep('g',1)">← Zpět</button>
+        <button class="btn-submit" id="g-sub" disabled onclick="showOk('f-gastro')">Nezávazně poptat</button>
+      </div>
+    </div>
+
+    <div class="success" id="g-ok">
+      <div class="success-icon"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="14" fill="#f9af09"/><path d="M8 14l4 4 8-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h2>Poptávka odeslána!</h2>
+      <p>Potvrzení jsme zaslali na váš e-mail. Ozve se vám majitel prostoru.</p>
     </div>
   </div>
-  <div class="field"><label>Název konceptu <span class="req">*</span></label><input type="text" placeholder="Pracovní nebo finální název provozovny"></div>
-  <div class="field"><label>Záměr konceptu <span class="req">*</span></label>
-    <div class="textarea-wrap"><textarea id="g-popis" placeholder="Popište nám váš záměr — co chcete provozovat a jak bude váš koncept výjimečný, jaká bude vaše nabídka a cílová skupina zákazníků, preferovanou lokalitu a maximální měsíční nájem, kdy plánujete otevřít. Pokud již máte jinou provozovnu nebo web, uveďte odkaz…" oninput="cnt('g-popis','g-cnt',500)"></textarea><span class="char-count" id="g-cnt">0 / 500</span></div>
-    <div class="hint">Čím více toho majiteli o sobě řeknete, tím větší máte šanci na úspěch.</div>
-  </div>
-  <div class="field"><label>Optimální velikost <span class="req">*</span></label><div class="input-unit"><input type="text" placeholder="80–120" style="max-width:120px"><span>m²</span></div></div>
-  <div class="field"><label>Máte již jinde provozovnu? <span class="req">*</span></label>
-    <div class="yesno">
-      <label><input type="radio" name="g-prov" onchange="togProv(this,'g-prov')"> Ano</label>
-      <label><input type="radio" name="g-prov" onchange="togProv(this,'g-prov')"> Ne, toto bude první</label>
-    </div>
-    <div id="g-prov-ano" class="cond">
-      <div class="field"><label>Web provozovny</label><input type="url" placeholder="https://"></div>
-      <div class="field"><label>Sociální sítě</label><input type="url" placeholder="Instagram nebo Facebook"></div>
-    </div>
-    <div id="g-prov-ne" class="info-cond">Pro úspěšně realizovatelný pronájem budete potřebovat <strong>prezentaci konceptu</strong> a <strong>rámcový business plán</strong>. Rádi vám poradíme, co by měl obsahovat.</div>
-  </div>
-  <hr class="divider">
-  <div class="field"><label>Název společnosti <span class="req">*</span></label><input type="text" placeholder="Název společnosti nebo IČO"></div>
-  <div class="field"><label>Jméno a příjmení <span class="req">*</span></label><input type="text" placeholder=""></div>
-  <div class="grid2">
-    <div class="field"><label>E-mail <span class="req">*</span></label><input type="email" placeholder="vas@email.cz"><div class="hint">Na tento e-mail dostanete potvrzení.</div></div>
-    <div class="field"><label>Telefon <span class="req">*</span></label><input type="tel" placeholder="+420 000 000 000"></div>
-  </div>
-  <div class="gdpr"><input type="checkbox" id="g-gdpr" onchange="gdprCk('g-gdpr','g-submit')"><span>Souhlasím se <a href="#">zpracováním osobních údajů</a> a odesláním poptávky majiteli prostoru prostřednictvím platformy dejsiprostor.cz.</span></div>
-  <button class="submit-btn" id="g-submit" disabled onclick="showSuccess('f-gastro')">Nezávazně poptat tento prostor</button>
-  <a class="back-link">← Zpět na detail prostoru</a>
-  <div class="success" id="g-success"><div class="success-icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="14" fill="#f9af09"/><path d="M8 14l4 4 8-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2>Poptávka odeslána!</h2><p>Potvrzení jsme zaslali na váš e-mail. Ozve se vám majitel prostoru.</p></div>
 </div>
 
-<!-- ══ OBCHODY ══ -->
+<!-- ══════════ OBCHODY ══════════ -->
 <div id="f-obchody" class="form-wrap">
-  <div class="trust-bar"><svg width="15" height="15" fill="none" viewBox="0 0 16 16"><path d="M8 1l1.8 3.6L14 5.3l-3 2.9.7 4.1L8 10.3l-3.7 2 .7-4.1-3-2.9 4.2-.7L8 1z" fill="#f9af09"/></svg>Poptávka je nezávazná. Majitel prostoru se vám ozve do 48 hodin.</div>
-  <div class="field"><label>Hledám prostor pro <span class="req">*</span></label>
-    <div class="pill-group">
-      <label class="pill"><input type="radio" name="o-typ" onchange="pillRad(this)"> Obchod / prodejnu</label>
-      <label class="pill"><input type="radio" name="o-typ" onchange="pillRad(this)"> Showroom</label>
-      <label class="pill"><input type="radio" name="o-typ" onchange="pillRad(this)"> Jiné</label>
+  <div class="card">
+    <div class="card-header">
+      <h1>Nezávazná poptávka</h1>
+      <p>Stačí vyplnit několik informací níže a my se vám ozveme do 48 hodin.</p>
+    </div>
+    <div class="steps">
+      <div class="step active" id="o-s1-ind"><div class="step-num">1</div>Detaily poptávky</div>
+      <div class="step-line"></div>
+      <div class="step" id="o-s2-ind"><div class="step-num">2</div>Kontaktní údaje</div>
+    </div>
+
+    <div class="step-panel active" id="o-s1">
+      <div style="margin-bottom:12px">
+        <div class="b-label">Hledám prostor pro <span style="color:#f9af09">*</span></div>
+        <div class="pill-group">
+          <label class="pill"><input type="radio" name="o-typ" onchange="pillRad(this)"> Obchod / prodejnu</label>
+          <label class="pill"><input type="radio" name="o-typ" onchange="pillRad(this)"> Showroom</label>
+          <label class="pill"><input type="radio" name="o-typ" onchange="pillRad(this)"> Jiné</label>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="fl"><div class="fl-label">Název konceptu / značky <span class="req">*</span></div><input type="text" placeholder="Pracovní nebo finální název"></div>
+        <div class="fl"><div class="fl-label">Optimální velikost <span class="req">*</span></div><input type="text" placeholder="Např. 50–100 m²"></div>
+      </div>
+      <div style="margin-bottom:12px">
+        <div class="b-label">Máte již provozovnu nebo e-shop? <span style="color:#f9af09">*</span></div>
+        <div class="yn-row">
+          <label class="yn-opt"><input type="radio" name="o-prov" onchange="togProv(this,'o-prov')"> Ano</label>
+          <label class="yn-opt"><input type="radio" name="o-prov" onchange="togProv(this,'o-prov')"> Ne, toto bude první</label>
+        </div>
+        <div id="o-prov-ano" class="cond">
+          <div class="fl"><div class="fl-label">Web / e-shop</div><input type="url" placeholder="https://"></div>
+          <div class="fl"><div class="fl-label">Sociální sítě</div><input type="url" placeholder="Instagram nebo Facebook"></div>
+        </div>
+        <div id="o-prov-ne" class="info-cond">Pro úspěšně realizovatelný pronájem budete potřebovat <strong>prezentaci konceptu</strong> a <strong>rámcový business plán</strong>. Rádi vám poradíme, co by měl obsahovat.</div>
+      </div>
+      <div class="fl">
+        <div class="fl-label">Záměr konceptu <span class="req">*</span></div>
+        <textarea placeholder="Co chcete prodávat nebo prezentovat, čím je vaše značka výjimečná, kdo je váš zákazník, preferovaná lokalita a max. měsíční nájem, plánované otevření. Máte-li provozovnu nebo web, uveďte odkaz…"></textarea>
+      </div>
+      <div class="btn-row"><span></span><button class="btn-next" onclick="goStep('o',2)">Pokračovat →</button></div>
+    </div>
+
+    <div class="step-panel" id="o-s2">
+      <div class="fl"><div class="fl-label">Název společnosti <span class="req">*</span></div><input type="text" placeholder="Název společnosti"></div>
+      <div class="fl"><div class="fl-label">Jméno a příjmení <span class="req">*</span></div><input type="text" placeholder=""></div>
+      <div class="fl"><div class="fl-label">E-mail <span class="req">*</span></div><input type="email" placeholder="vas@email.cz"></div>
+      <div class="fl"><div class="fl-label">Tel. číslo vč. předvolby <span class="req">*</span></div><input type="tel" placeholder="+420 123 456 789"></div>
+      <div class="gdpr"><input type="checkbox" id="o-gdpr" onchange="gdprCk('o-gdpr','o-sub')"><span>Souhlasím se <a href="#">zpracováním osobních údajů</a> a odesláním poptávky majiteli prostoru prostřednictvím platformy dejsiprostor.cz.</span></div>
+      <div class="btn-row">
+        <button class="btn-back" onclick="goStep('o',1)">← Zpět</button>
+        <button class="btn-submit" id="o-sub" disabled onclick="showOk('f-obchody')">Nezávazně poptat</button>
+      </div>
+    </div>
+
+    <div class="success" id="o-ok">
+      <div class="success-icon"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="14" fill="#f9af09"/><path d="M8 14l4 4 8-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h2>Poptávka odeslána!</h2>
+      <p>Majitel prostoru dostane vaši zprávu a ozve se vám do 48 hodin.<br>Potvrzení jsme zaslali na váš e-mail.</p>
     </div>
   </div>
-  <div class="field"><label>Název konceptu / značky <span class="req">*</span></label><input type="text" placeholder="Pracovní nebo finální název"></div>
-  <div class="field"><label>Záměr konceptu <span class="req">*</span></label>
-    <div class="textarea-wrap"><textarea id="o-popis" placeholder="Popište nám váš záměr — co chcete prodávat nebo prezentovat a čím je vaše značka výjimečná, kdo je váš zákazník, preferovanou lokalitu a maximální měsíční nájem, kdy plánujete otevřít. Pokud již máte provozovnu, e-shop nebo web, uveďte odkaz…" oninput="cnt('o-popis','o-cnt',500)"></textarea><span class="char-count" id="o-cnt">0 / 500</span></div>
-  </div>
-  <div class="field"><label>Optimální velikost <span class="req">*</span></label><div class="input-unit"><input type="text" placeholder="50–100" style="max-width:120px"><span>m²</span></div></div>
-  <div class="field"><label>Máte již jinde provozovnu nebo e-shop? <span class="req">*</span></label>
-    <div class="yesno">
-      <label><input type="radio" name="o-prov" onchange="togProv(this,'o-prov')"> Ano</label>
-      <label><input type="radio" name="o-prov" onchange="togProv(this,'o-prov')"> Ne, toto bude první</label>
-    </div>
-    <div id="o-prov-ano" class="cond">
-      <div class="field"><label>Web / e-shop</label><input type="url" placeholder="https://"></div>
-      <div class="field"><label>Sociální sítě</label><input type="url" placeholder="Instagram nebo Facebook"></div>
-    </div>
-    <div id="o-prov-ne" class="info-cond">Pro úspěšně realizovatelný pronájem budete potřebovat <strong>prezentaci konceptu</strong> a <strong>rámcový business plán</strong>. Rádi vám poradíme, co by měl obsahovat.</div>
-  </div>
-  <hr class="divider">
-  <div class="field"><label>Název společnosti <span class="req">*</span></label><input type="text" placeholder="Název společnosti"></div>
-  <div class="field"><label>Jméno a příjmení <span class="req">*</span></label><input type="text" placeholder=""></div>
-  <div class="grid2">
-    <div class="field"><label>E-mail <span class="req">*</span></label><input type="email" placeholder="vas@email.cz"><div class="hint">Na tento e-mail dostanete potvrzení.</div></div>
-    <div class="field"><label>Telefon <span class="req">*</span></label><input type="tel" placeholder="+420 000 000 000"></div>
-  </div>
-  <div class="gdpr"><input type="checkbox" id="o-gdpr" onchange="gdprCk('o-gdpr','o-submit')"><span>Souhlasím se <a href="#">zpracováním osobních údajů</a> a odesláním poptávky majiteli prostoru prostřednictvím platformy dejsiprostor.cz.</span></div>
-  <button class="submit-btn" id="o-submit" disabled onclick="showSuccess('f-obchody')">Nezávazně poptat tento prostor</button>
-  <a class="back-link">← Zpět na detail prostoru</a>
-  <div class="success" id="o-success"><div class="success-icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="14" fill="#f9af09"/><path d="M8 14l4 4 8-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2>Poptávka odeslána!</h2><p>Majitel prostoru dostane vaši zprávu a ozve se vám do 48 hodin. Potvrzení jsme zaslali na váš e-mail.</p></div>
 </div>
 
-<!-- ══ OBCHOĎÁKY ══ -->
+<!-- ══════════ OBCHOĎÁKY ══════════ -->
 <div id="f-obchodaky" class="form-wrap">
-  <div class="trust-bar"><svg width="15" height="15" fill="none" viewBox="0 0 16 16"><path d="M8 1l1.8 3.6L14 5.3l-3 2.9.7 4.1L8 10.3l-3.7 2 .7-4.1-3-2.9 4.2-.7L8 1z" fill="#f9af09"/></svg>Poptávka je nezávazná. Majitel prostoru se vám ozve do 48 hodin.</div>
-  <div class="field"><label>Hledám prostor pro <span class="req">*</span></label>
-    <div class="pill-group">
-      <label class="pill"><input type="radio" name="oc-typ" onchange="pillRad(this)"> Obchodní jednotku</label>
-      <label class="pill"><input type="radio" name="oc-typ" onchange="pillRad(this)"> Stánek / kiosek</label>
-      <label class="pill"><input type="radio" name="oc-typ" onchange="pillRad(this)"> Food court</label>
+  <div class="card">
+    <div class="card-header">
+      <h1>Nezávazná poptávka</h1>
+      <p>Stačí vyplnit několik informací níže a my se vám ozveme do 48 hodin.</p>
+    </div>
+    <div class="steps">
+      <div class="step active" id="oc-s1-ind"><div class="step-num">1</div>Detaily poptávky</div>
+      <div class="step-line"></div>
+      <div class="step" id="oc-s2-ind"><div class="step-num">2</div>Kontaktní údaje</div>
+    </div>
+
+    <div class="step-panel active" id="oc-s1">
+      <div style="margin-bottom:12px">
+        <div class="b-label">Hledám prostor pro <span style="color:#f9af09">*</span></div>
+        <div class="pill-group">
+          <label class="pill"><input type="radio" name="oc-typ" onchange="pillRad(this)"> Obchodní jednotku</label>
+          <label class="pill"><input type="radio" name="oc-typ" onchange="pillRad(this)"> Stánek / kiosek</label>
+          <label class="pill"><input type="radio" name="oc-typ" onchange="pillRad(this)"> Food court</label>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="fl"><div class="fl-label">Název konceptu / značky <span class="req">*</span></div><input type="text" placeholder=""></div>
+        <div class="fl"><div class="fl-label">Optimální velikost <span class="req">*</span></div><input type="text" placeholder="Např. 80–150 m²"></div>
+      </div>
+      <div style="margin-bottom:12px">
+        <div class="b-label">Máte již jinde provozovnu? <span style="color:#f9af09">*</span></div>
+        <div class="yn-row">
+          <label class="yn-opt"><input type="radio" name="oc-prov" onchange="togProv(this,'oc-prov')"> Ano</label>
+          <label class="yn-opt"><input type="radio" name="oc-prov" onchange="togProv(this,'oc-prov')"> Ne, toto bude první</label>
+        </div>
+        <div id="oc-prov-ano" class="cond">
+          <div class="fl"><div class="fl-label">Web / e-shop</div><input type="url" placeholder="https://"></div>
+          <div class="fl"><div class="fl-label">Sociální sítě</div><input type="url" placeholder="Instagram nebo Facebook"></div>
+        </div>
+        <div id="oc-prov-ne" class="info-cond">Pro úspěšně realizovatelný pronájem v OC budete potřebovat <strong>prezentaci konceptu</strong> a <strong>rámcový business plán</strong>. Rádi vám poradíme, co by měl obsahovat.</div>
+      </div>
+      <div class="fl">
+        <div class="fl-label">Záměr konceptu <span class="req">*</span></div>
+        <textarea placeholder="Sortiment a koncept jednotky, cílová skupina, preferované OC nebo lokalita, max. měsíční nájem, plánované otevření. Máte-li provozovnu nebo web, uveďte odkaz…"></textarea>
+      </div>
+      <div class="btn-row"><span></span><button class="btn-next" onclick="goStep('oc',2)">Pokračovat →</button></div>
+    </div>
+
+    <div class="step-panel" id="oc-s2">
+      <div class="fl"><div class="fl-label">Název společnosti <span class="req">*</span></div><input type="text" placeholder="Název společnosti"></div>
+      <div class="fl"><div class="fl-label">Jméno a příjmení <span class="req">*</span></div><input type="text" placeholder=""></div>
+      <div class="fl"><div class="fl-label">E-mail <span class="req">*</span></div><input type="email" placeholder="vas@email.cz"></div>
+      <div class="fl"><div class="fl-label">Tel. číslo vč. předvolby <span class="req">*</span></div><input type="tel" placeholder="+420 123 456 789"></div>
+      <div class="gdpr"><input type="checkbox" id="oc-gdpr" onchange="gdprCk('oc-gdpr','oc-sub')"><span>Souhlasím se <a href="#">zpracováním osobních údajů</a> a odesláním poptávky majiteli prostoru prostřednictvím platformy dejsiprostor.cz.</span></div>
+      <div class="btn-row">
+        <button class="btn-back" onclick="goStep('oc',1)">← Zpět</button>
+        <button class="btn-submit" id="oc-sub" disabled onclick="showOk('f-obchodaky')">Nezávazně poptat</button>
+      </div>
+    </div>
+
+    <div class="success" id="oc-ok">
+      <div class="success-icon"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="14" fill="#f9af09"/><path d="M8 14l4 4 8-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h2>Poptávka odeslána!</h2>
+      <p>Majitel prostoru dostane vaši zprávu a ozve se vám do 48 hodin.<br>Potvrzení jsme zaslali na váš e-mail.</p>
     </div>
   </div>
-  <div class="field"><label>Název konceptu / značky <span class="req">*</span></label><input type="text" placeholder=""></div>
-  <div class="field"><label>Záměr konceptu <span class="req">*</span></label>
-    <div class="textarea-wrap"><textarea id="oc-popis" placeholder="Popište nám váš záměr — sortiment a koncept jednotky, cílová skupina zákazníků, preferované obchodní centrum nebo lokalitu a maximální měsíční nájem, kdy plánujete otevřít. Pokud již máte jinou provozovnu, e-shop nebo web, uveďte odkaz…" oninput="cnt('oc-popis','oc-cnt',500)"></textarea><span class="char-count" id="oc-cnt">0 / 500</span></div>
-  </div>
-  <div class="field"><label>Optimální velikost <span class="req">*</span></label><div class="input-unit"><input type="text" placeholder="80–150" style="max-width:120px"><span>m²</span></div></div>
-  <div class="field"><label>Máte již jinde provozovnu? <span class="req">*</span></label>
-    <div class="yesno">
-      <label><input type="radio" name="oc-prov" onchange="togProv(this,'oc-prov')"> Ano</label>
-      <label><input type="radio" name="oc-prov" onchange="togProv(this,'oc-prov')"> Ne, toto bude první</label>
-    </div>
-    <div id="oc-prov-ano" class="cond">
-      <div class="field"><label>Web / e-shop</label><input type="url" placeholder="https://"></div>
-      <div class="field"><label>Sociální sítě</label><input type="url" placeholder="Instagram nebo Facebook"></div>
-    </div>
-    <div id="oc-prov-ne" class="info-cond">Pro úspěšně realizovatelný pronájem v OC budete potřebovat <strong>prezentaci konceptu</strong> a <strong>rámcový business plán</strong>. Rádi vám poradíme, co by měl obsahovat.</div>
-  </div>
-  <hr class="divider">
-  <div class="field"><label>Název společnosti <span class="req">*</span></label><input type="text" placeholder="Název společnosti"></div>
-  <div class="field"><label>Jméno a příjmení <span class="req">*</span></label><input type="text" placeholder=""></div>
-  <div class="grid2">
-    <div class="field"><label>E-mail <span class="req">*</span></label><input type="email" placeholder="vas@email.cz"><div class="hint">Na tento e-mail dostanete potvrzení.</div></div>
-    <div class="field"><label>Telefon <span class="req">*</span></label><input type="tel" placeholder="+420 000 000 000"></div>
-  </div>
-  <div class="gdpr"><input type="checkbox" id="oc-gdpr" onchange="gdprCk('oc-gdpr','oc-submit')"><span>Souhlasím se <a href="#">zpracováním osobních údajů</a> a odesláním poptávky majiteli prostoru prostřednictvím platformy dejsiprostor.cz.</span></div>
-  <button class="submit-btn" id="oc-submit" disabled onclick="showSuccess('f-obchodaky')">Nezávazně poptat tento prostor</button>
-  <a class="back-link">← Zpět na detail prostoru</a>
-  <div class="success" id="oc-success"><div class="success-icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="14" fill="#f9af09"/><path d="M8 14l4 4 8-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2>Poptávka odeslána!</h2><p>Majitel prostoru dostane vaši zprávu a ozve se vám do 48 hodin. Potvrzení jsme zaslali na váš e-mail.</p></div>
 </div>
 
-<!-- ══ KANCELÁŘE ══ -->
+<!-- ══════════ KANCELÁŘE ══════════ -->
 <div id="f-kancelare" class="form-wrap">
-  <div class="trust-bar"><svg width="15" height="15" fill="none" viewBox="0 0 16 16"><path d="M8 1l1.8 3.6L14 5.3l-3 2.9.7 4.1L8 10.3l-3.7 2 .7-4.1-3-2.9 4.2-.7L8 1z" fill="#f9af09"/></svg>Poptávka je nezávazná. Majitel prostoru se vám ozve do 48 hodin.</div>
+  <div class="card">
+    <div class="card-header">
+      <h1>Nezávazná poptávka</h1>
+      <p>Stačí vyplnit několik informací níže a my se vám ozveme do 48 hodin.</p>
+    </div>
 
-  <div class="field"><label>Velikost týmu <span class="req">*</span></label><div class="input-unit"><input type="number" placeholder="0" style="max-width:120px"><span>osob</span></div><div class="hint">Aktuální nebo plánovaný počet</div></div>
-  <div class="field"><label>Co konkrétně hledáte? <span class="req">*</span></label>
-    <div class="textarea-wrap"><textarea id="k-popis" placeholder="Popište nám, co hledáte — typ kanceláře (open-space, buňky, zasedací místnosti, coworking…), preferovanou lokalitu a velikost, maximální měsíční rozpočet na nájem, kdy se chcete nastěhovat a co vám v současných prostorách nevyhovuje…" oninput="cnt('k-popis','k-cnt',400)"></textarea><span class="char-count" id="k-cnt">0 / 400</span></div>
+    <div class="fl" style="max-width:50%">
+      <div class="fl-label">Velikost týmu <span class="req">*</span></div>
+      <select>
+        <option value="">— vyberte —</option>
+        <option>1</option>
+        <option>2</option>
+        <option>3</option>
+        <option>4</option>
+        <option>5</option>
+        <option>6</option>
+        <option>7</option>
+        <option>8</option>
+        <option>9</option>
+        <option>10</option>
+        <option>11–20</option>
+        <option>21–50</option>
+        <option>51–100</option>
+        <option>Více než 100</option>
+      </select>
+    </div>
+    <div class="fl">
+      <div class="fl-label">Co konkrétně hledáte? <span class="req">*</span></div>
+      <textarea placeholder="Typ kanceláře (open-space, buňky, coworking…), preferovaná lokalita a velikost, max. měsíční nájem, kdy se chcete nastěhovat, co vám v současných prostorách nevyhovuje…"></textarea>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="fl"><div class="fl-label">Název firmy <span class="req">*</span></div><input type="text" placeholder="Pro koho hledáte kancelář?"></div>
+    <div class="fl"><div class="fl-label">Jméno a příjmení <span class="req">*</span></div><input type="text" placeholder=""></div>
+    <div class="fl"><div class="fl-label">E-mail <span class="req">*</span></div><input type="email" placeholder="vas@email.cz"></div>
+    <div class="fl"><div class="fl-label">Tel. číslo vč. předvolby <span class="req">*</span></div><input type="tel" placeholder="+420 123 456 789"></div>
+    <div class="gdpr"><input type="checkbox" id="k-gdpr" onchange="gdprCk('k-gdpr','k-sub')"><span>Souhlasím se <a href="#">zpracováním osobních údajů</a> a odesláním poptávky majiteli prostoru prostřednictvím platformy dejsiprostor.cz.</span></div>
+    <div class="btn-row">
+      <span></span>
+      <button class="btn-submit" id="k-sub" disabled onclick="showOk('f-kancelare')">Nezávazně poptat</button>
+    </div>
+
+    <div class="success" id="k-ok">
+      <div class="success-icon"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="14" fill="#f9af09"/><path d="M8 14l4 4 8-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h2>Poptávka odeslána!</h2>
+      <p>Majitel prostoru dostane vaši zprávu a ozve se vám do 48 hodin.<br>Potvrzení jsme zaslali na váš e-mail.</p>
+    </div>
   </div>
-  <hr class="divider">
-  <div class="field"><label>Název firmy <span class="req">*</span></label><input type="text" placeholder="Pro koho hledáte kancelář?"></div>
-  <div class="field"><label>Jméno a příjmení <span class="req">*</span></label><input type="text" placeholder=""></div>
-  <div class="grid2">
-    <div class="field"><label>E-mail <span class="req">*</span></label><input type="email" placeholder="vas@email.cz"><div class="hint">Na tento e-mail dostanete potvrzení.</div></div>
-    <div class="field"><label>Telefon <span class="req">*</span></label><input type="tel" placeholder="+420 000 000 000"></div>
-  </div>
-  <div class="gdpr"><input type="checkbox" id="k-gdpr" onchange="gdprCk('k-gdpr','k-submit')"><span>Souhlasím se <a href="#">zpracováním osobních údajů</a> a odesláním poptávky majiteli prostoru prostřednictvím platformy dejsiprostor.cz.</span></div>
-  <button class="submit-btn" id="k-submit" disabled onclick="showSuccess('f-kancelare')">Nezávazně poptat tento prostor</button>
-  <a class="back-link">← Zpět na detail prostoru</a>
-  <div class="success" id="k-success"><div class="success-icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="14" fill="#f9af09"/><path d="M8 14l4 4 8-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2>Poptávka odeslána!</h2><p>Majitel prostoru dostane vaši zprávu a ozve se vám do 48 hodin. Potvrzení jsme zaslali na váš e-mail.</p></div>
 </div>
+
 
 <script>
 function sw(id,el){
   document.querySelectorAll('.form-wrap').forEach(f=>f.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.cat-tab').forEach(t=>t.classList.remove('active'));
   document.getElementById('f-'+id).classList.add('active');
   el.classList.add('active');
+}
+function goStep(pre,n){
+  const form=document.getElementById('f-'+pre);
+  form.querySelectorAll('.step-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById(pre+'-s'+n).classList.add('active');
+  const s1=document.getElementById(pre+'-s1-ind');
+  const s2=document.getElementById(pre+'-s2-ind');
+  if(n===1){s1.classList.add('active');s1.classList.remove('done');s2.classList.remove('active','done');}
+  else{s1.classList.remove('active');s1.classList.add('done');s2.classList.add('active');}
+  document.getElementById('f-'+pre).closest('.card')&&window.scrollTo({top:0});
 }
 function pillRad(inp){
   inp.closest('.pill-group').querySelectorAll('.pill').forEach(p=>p.classList.remove('checked'));
   inp.closest('.pill').classList.add('checked');
 }
 function ynCk(inp){
-  inp.closest('.yesno').querySelectorAll('label').forEach(l=>l.classList.remove('checked'));
-  inp.closest('label').classList.add('checked');
-}
-function budCk(inp,groupId){
-  document.getElementById(groupId).querySelectorAll('.budget-opt').forEach(b=>b.classList.remove('checked'));
-  inp.closest('.budget-opt').classList.add('checked');
+  inp.closest('.yn-row').querySelectorAll('label').forEach(l=>l.classList.remove('on'));
+  inp.closest('label').classList.add('on');
 }
 function togProv(inp,name){
   ynCk(inp);
-  const isAno=inp.closest('.yesno').querySelectorAll('label')[0].contains(inp);
-  const anoEl=document.getElementById(name+'-ano');
-  const neEl=document.getElementById(name+'-ne');
-  if(anoEl) anoEl.classList.toggle('show',isAno);
-  if(neEl) neEl.classList.toggle('show',!isAno);
+  const isAno=inp.closest('.yn-row').querySelectorAll('label')[0].contains(inp);
+  const a=document.getElementById(name+'-ano'),n=document.getElementById(name+'-ne');
+  if(a)a.classList.toggle('show',isAno);
+  if(n)n.classList.toggle('show',!isAno);
 }
-function cnt(taId,cntId,max){
-  document.getElementById(cntId).textContent=document.getElementById(taId).value.length+' / '+max;
+function togBud(el,grp){
+  el.closest('.budget-row').querySelectorAll('.b-opt').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+}
+function adj(id,delta){
+  const inp=document.getElementById(id);
+  const v=parseInt(inp.value)||0;
+  inp.value=Math.max(0,v+delta);
 }
 function gdprCk(cbId,btnId){
   document.getElementById(btnId).disabled=!document.getElementById(cbId).checked;
 }
-function showSuccess(formId){
-  const form=document.getElementById(formId);
-  form.querySelectorAll('.trust-bar,.field,.grid2,.grid3,.divider,.gdpr,.submit-btn,.back-link').forEach(el=>el.style.display='none');
-  const suf={'f-eventy':'ev','f-gastro':'g','f-obchody':'o','f-obchodaky':'oc','f-kancelare':'k'}[formId];
-  const s=document.getElementById(suf+'-success');
-  if(s) s.classList.add('show');
+function showOk(fid){
+  const form=document.getElementById(fid);
+  form.querySelectorAll('.card-header,.steps,.step-panel').forEach(el=>el.style.display='none');
+  const pre={'f-eventy':'ev','f-gastro':'g','f-obchody':'o','f-obchodaky':'oc','f-kancelare':'k'}[fid];
+  document.getElementById(pre+'-ok').classList.add('show');
 }
 </script>
 </body>
